@@ -47,18 +47,19 @@ export function NavBar() {
           <div className="flex items-center gap-3 md:gap-5">
             {!isAuthPage && (
               <>
-                <Link href="/dashboard" className={`hidden sm:inline ${navClass(pathname.startsWith("/dashboard"))}`}>
+                <Link href="/dashboard" className={`hidden sm:inline ${navClass(pathname.startsWith("/dashboard"))}`} data-testid="nav-dashboard">
                   {t.nav.dashboard}
                 </Link>
-                <Link href="/meals" className={`hidden sm:inline ${navClass(pathname.startsWith("/meals"))}`}>
+                <Link href="/meals" className={`hidden sm:inline ${navClass(pathname.startsWith("/meals"))}`} data-testid="nav-meals">
                   {t.nav.meals}
                 </Link>
-                <Link href="/profile" className={`hidden sm:inline ${navClass(pathname.startsWith("/profile"))}`}>
+                <Link href="/profile" className={`hidden sm:inline ${navClass(pathname.startsWith("/profile"))}`} data-testid="nav-profile">
                   {t.nav.profile}
                 </Link>
                 <button
                   onClick={() => signOut({ callbackUrl: "/login" })}
                   className="hidden sm:inline text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-red-600 transition-colors"
+                  data-testid="nav-logout"
                 >
                   {t.nav.logout}
                 </button>
@@ -68,6 +69,7 @@ export function NavBar() {
               onClick={() => setLang(lang === "ko" ? "en" : "ko")}
               className="min-w-11 min-h-11 px-2 text-xs font-medium border border-gray-300 dark:border-gray-600 rounded-md hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
               aria-label="Toggle language"
+              data-testid="lang-toggle"
             >
               {lang === "ko" ? "EN" : "한글"}
             </button>
@@ -95,9 +97,10 @@ export function BottomTabBar() {
     pathname === "/onboarding";
   if (hide) return null;
 
-  const item = (href: string, label: string, icon: string, active: boolean) => (
+  const item = (href: string, label: string, icon: string, active: boolean, testId: string) => (
     <Link
       href={href}
+      data-testid={testId}
       className={`flex flex-col items-center justify-center flex-1 py-2 text-[11px] font-medium ${
         active ? "text-emerald-600" : "text-gray-500 dark:text-gray-400"
       }`}
@@ -112,21 +115,23 @@ export function BottomTabBar() {
   return (
     <div className="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 pb-[env(safe-area-inset-bottom)]">
       <div className="flex items-stretch h-14 relative">
-        {item("/dashboard", t.nav.dashboard, "📊", pathname.startsWith("/dashboard"))}
-        {item("/meals", t.nav.meals, "🍽️", pathname.startsWith("/meals"))}
+        {item("/dashboard", t.nav.dashboard, "📊", pathname.startsWith("/dashboard"), "tab-dashboard")}
+        {item("/meals", t.nav.meals, "🍽️", pathname.startsWith("/meals"), "tab-meals")}
         <div className="flex-1 flex items-center justify-center -mt-5">
           <Link
             href={`/meals?date=${new Date().getFullYear()}-${String(new Date().getMonth() + 1).padStart(2, "0")}-${String(new Date().getDate()).padStart(2, "0")}`}
             className="w-14 h-14 rounded-full bg-emerald-600 text-white shadow-lg flex items-center justify-center text-2xl font-bold hover:bg-emerald-700"
             aria-label={t.nav.logFab}
+            data-testid="tab-log"
           >
             +
           </Link>
         </div>
-        {item("/profile", t.nav.profile, "👤", pathname.startsWith("/profile"))}
+        {item("/profile", t.nav.profile, "👤", pathname.startsWith("/profile"), "tab-profile")}
         <button
           onClick={() => signOut({ callbackUrl: "/login" })}
           className="flex flex-col items-center justify-center flex-1 py-2 text-[11px] font-medium text-gray-500 dark:text-gray-400"
+          data-testid="tab-logout"
         >
           <span className="text-lg leading-none mb-0.5" aria-hidden>
             🚪
@@ -155,6 +160,7 @@ export function FloatingLogButton() {
       href="/meals"
       className="hidden md:flex fixed bottom-8 right-8 z-40 w-14 h-14 rounded-full bg-emerald-600 text-white shadow-xl items-center justify-center text-2xl font-bold hover:bg-emerald-700"
       aria-label={t.nav.logFab}
+      data-testid="fab-log"
     >
       +
     </Link>

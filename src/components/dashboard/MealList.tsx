@@ -38,13 +38,14 @@ export default function MealList({ meals, dateKey }: MealListProps) {
 
   if (meals.length === 0) {
     return (
-      <div className="card p-8 text-center mb-8">
+      <div className="card p-8 text-center mb-8" data-testid="dashboard-empty">
         <p className="text-gray-400 dark:text-gray-500">{t.dashboard.empty}</p>
         <p className="text-sm text-gray-300 dark:text-gray-600 mt-1">{t.dashboard.emptyHint}</p>
         <div className="flex flex-wrap gap-2 justify-center mt-4">
           <Link
             href={`/meals?date=${dateKey}&type=breakfast`}
             className="btn-primary text-sm px-3 py-2"
+            data-testid="dashboard-log-breakfast"
           >
             {t.dashboard.emptyCtaBreakfast}
           </Link>
@@ -66,7 +67,7 @@ export default function MealList({ meals, dateKey }: MealListProps) {
   }
 
   return (
-    <div className="space-y-4 mb-8">
+    <div className="space-y-4 mb-8" data-testid="dashboard-meal-list">
       <div className="flex items-center justify-between">
         <h2 className="text-lg font-semibold text-gray-900 dark:text-gray-100">
           {t.dashboard.mealList}
@@ -87,6 +88,8 @@ export default function MealList({ meals, dateKey }: MealListProps) {
             <div
               key={meal.mealType + "-" + index}
               className={`card border-l-4 ${config.color} p-4`}
+              data-testid="dashboard-meal"
+              data-meal-type={meal.mealType}
             >
               <div className="flex items-center justify-between mb-3">
                 <h3 className="font-semibold text-gray-900 dark:text-gray-100">

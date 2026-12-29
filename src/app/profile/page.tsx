@@ -86,9 +86,9 @@ export default function ProfilePage() {
 
   return (
     <div className="max-w-md mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6">{t.profile.title}</h1>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-6" data-testid="profile-title">{t.profile.title}</h1>
 
-      <form onSubmit={handleSubmit} className="card p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="card p-6 space-y-4" data-testid="profile-form">
         <div>
           <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             {t.profile.name}
@@ -262,6 +262,7 @@ export default function ProfilePage() {
             type="checkbox"
             checked={!!profile.targetsManual}
             onChange={(e) => setProfile({ ...profile, targetsManual: e.target.checked })}
+            data-testid="profile-manual-targets"
           />
           <span>
             <span className="font-medium">{t.profile.manualTargets}</span>
@@ -270,7 +271,7 @@ export default function ProfilePage() {
         </label>
 
         {(profile.dailyTarget || profile.targetsManual) && (
-          <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-4 space-y-2">
+          <div className="bg-gray-50 dark:bg-gray-900 rounded-lg p-4 space-y-2" data-testid="profile-targets">
             <h3 className="font-semibold text-gray-800 dark:text-gray-200 text-sm">
               {t.profile.targets}
             </h3>
@@ -280,15 +281,15 @@ export default function ProfilePage() {
               <div className="grid grid-cols-2 gap-2 text-sm">
                 <div>
                   <span className="text-gray-500">{t.profile.bmr}:</span>{" "}
-                  <span className="font-medium">{Math.round(profile.bmr || 0)} kcal</span>
+                  <span className="font-medium" data-testid="profile-bmr">{Math.round(profile.bmr || 0)} kcal</span>
                 </div>
                 <div>
                   <span className="text-gray-500">{t.profile.tdee}:</span>{" "}
-                  <span className="font-medium">{Math.round(profile.tdee || 0)} kcal</span>
+                  <span className="font-medium" data-testid="profile-tdee">{Math.round(profile.tdee || 0)} kcal</span>
                 </div>
                 <div>
                   <span className="text-gray-500">{t.profile.dailyTarget}:</span>{" "}
-                  <span className="font-medium text-emerald-600">
+                  <span className="font-medium text-emerald-600" data-testid="profile-daily-target">
                     {Math.round(profile.dailyTarget || 0)} kcal
                   </span>
                 </div>
@@ -390,7 +391,7 @@ export default function ProfilePage() {
           </div>
         )}
 
-        <button type="submit" disabled={saving} className="w-full btn-primary">
+        <button type="submit" disabled={saving} className="w-full btn-primary" data-testid="profile-save">
           {saving ? t.profile.saving : t.profile.save}
         </button>
       </form>

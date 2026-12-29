@@ -46,7 +46,7 @@ export default function RegisterPage() {
           <p className="text-gray-500 dark:text-gray-400 mt-2">{t.register.desc}</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="card p-8 space-y-5">
+        <form onSubmit={handleSubmit} className="card p-8 space-y-5" data-testid="register-form">
           {error && (
             <div className="bg-red-50 dark:bg-red-950/40 text-red-600 text-sm px-4 py-3 rounded-lg">
               {error}
@@ -71,12 +71,14 @@ export default function RegisterPage() {
               {t.register.email}
             </label>
             <input
+              id="register-email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
               className="input-field"
               placeholder="email@example.com"
+              data-testid="register-email"
             />
           </div>
 
@@ -85,6 +87,7 @@ export default function RegisterPage() {
               {t.register.password}
             </label>
             <input
+              id="register-password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -92,10 +95,11 @@ export default function RegisterPage() {
               minLength={8}
               className="input-field"
               placeholder="••••••••"
+              data-testid="register-password"
             />
           </div>
 
-          <button type="submit" disabled={loading} className="w-full btn-primary">
+          <button type="submit" disabled={loading} className="w-full btn-primary" data-testid="register-submit">
             {loading ? t.register.loading : t.register.submit}
           </button>
 

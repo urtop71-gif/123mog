@@ -179,7 +179,7 @@ export default function AiMealInput({
   };
 
   return (
-    <div className="card p-4 mb-4 space-y-3">
+    <div className="card p-4 mb-4 space-y-3" data-testid="ai-meal-input">
       <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100">{t.meals.aiTitle}</h2>
       <textarea
         value={text}
@@ -188,15 +188,17 @@ export default function AiMealInput({
         rows={2}
         className="input-field min-h-16"
         aria-label={t.meals.aiTitle}
+        data-testid="ai-meal-text"
       />
       <div className="flex flex-wrap items-center gap-2">
-        <label className="min-h-11 px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm cursor-pointer">
+        <label className="min-h-11 px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm cursor-pointer" data-testid="ai-meal-photo">
           {t.meals.aiPhoto}
           <input
             type="file"
             accept="image/*"
             capture="environment"
             className="sr-only"
+            aria-label={t.meals.aiPhoto}
             onChange={async (e) => {
               const file = e.target.files?.[0];
               e.target.value = "";
@@ -219,6 +221,7 @@ export default function AiMealInput({
           onClick={analyze}
           disabled={busy || (!text.trim() && !photo)}
           className="btn-primary min-h-11 px-4"
+          data-testid="ai-meal-analyze"
         >
           {busy ? t.meals.saving : t.meals.aiAnalyze}
         </button>
@@ -226,7 +229,7 @@ export default function AiMealInput({
       <p className="text-[11px] text-gray-400">{t.meals.aiDisclaimer}</p>
 
       {drafts && (
-        <div className="space-y-3 border-t border-gray-100 dark:border-gray-700 pt-3">
+        <div className="space-y-3 border-t border-gray-100 dark:border-gray-700 pt-3" data-testid="ai-meal-drafts">
           {drafts.map((item, index) => (
             <div key={`${item.name}-${index}`} className="space-y-1">
               <div className="flex items-start justify-between gap-2">
@@ -288,6 +291,7 @@ export default function AiMealInput({
             onClick={save}
             disabled={busy || drafts.length === 0 || drafts.some((item) => item.quantity <= 0)}
             className="w-full btn-primary min-h-11"
+            data-testid="ai-meal-confirm"
           >
             {t.meals.aiConfirm}
           </button>

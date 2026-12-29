@@ -37,6 +37,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {items.map((item) => (
           <div
             key={item.id}
+            data-testid="toast"
             className={`pointer-events-auto px-4 py-3 rounded-xl shadow-lg text-sm font-medium border ${
               item.kind === "error"
                 ? "bg-red-50 dark:bg-red-950 text-red-700 dark:text-red-300 border-red-200 dark:border-red-800"

@@ -46,3 +46,8 @@ next-env.d.ts
 # sqlite databases
 *.db
 *.db-journal
+
+# verify-123mog local runtime (evidence artifacts are kept separately)
+.cursor/skills/verify-123mog/.run/
+.cursor/skills/verify-123mog/artifacts/**
+!.cursor/skills/verify-123mog/artifacts/.gitkeep
