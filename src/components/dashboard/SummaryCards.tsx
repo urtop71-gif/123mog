@@ -25,6 +25,7 @@ function MacroCard({
   highlightOver,
   large,
   partial,
+  testId,
 }: {
   current: number | null;
   target: number;
@@ -34,6 +35,7 @@ function MacroCard({
   highlightOver?: boolean;
   large?: boolean;
   partial?: boolean;
+  testId?: string;
 }) {
   const { t } = useT();
   const known = current != null;
@@ -45,6 +47,7 @@ function MacroCard({
   return (
     <div
       className={`card p-4 sm:p-5 flex flex-col gap-2 ${large ? "sm:col-span-2 lg:col-span-1" : ""}`}
+      data-testid={testId}
     >
       <div className="flex justify-between items-start">
         <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{label}</span>
@@ -55,10 +58,10 @@ function MacroCard({
         )}
       </div>
       <div className="flex items-baseline gap-1">
-        <span className={`${large ? "text-3xl" : "text-2xl"} font-bold text-gray-900 dark:text-gray-100`}>
+        <span className={`${large ? "text-3xl" : "text-2xl"} font-bold text-gray-900 dark:text-gray-100`} data-testid={testId ? `${testId}-current` : undefined}>
           {known ? Math.round(value) : "—"}
         </span>
-        <span className="text-sm text-gray-400 dark:text-gray-500">
+        <span className="text-sm text-gray-400 dark:text-gray-500" data-testid={testId ? `${testId}-target` : undefined}>
           / {Math.round(target)} {unit}
         </span>
       </div>
@@ -114,6 +117,7 @@ export default function SummaryCards({
         color="bg-emerald-500"
         highlightOver
         large
+        testId="summary-calories"
       />
       <MacroCard
         current={protein.current}
@@ -121,6 +125,7 @@ export default function SummaryCards({
         label={t.dashboard.protein}
         unit="g"
         color="bg-blue-500"
+        testId="summary-protein"
       />
       <MacroCard
         current={fat.current}
@@ -128,6 +133,7 @@ export default function SummaryCards({
         label={t.dashboard.fat}
         unit="g"
         color="bg-amber-500"
+        testId="summary-fat"
       />
       <MacroCard
         current={carbs.current}
@@ -135,6 +141,7 @@ export default function SummaryCards({
         label={t.dashboard.carbs}
         unit="g"
         color="bg-purple-500"
+        testId="summary-carbs"
       />
       {sodium ? (
         <MacroCard
@@ -145,6 +152,7 @@ export default function SummaryCards({
           color="bg-rose-500"
           highlightOver
           partial={sodium.partial}
+          testId="summary-sodium"
         />
       ) : (
         <div className="hidden lg:block" />

@@ -13,10 +13,10 @@ export default function Home() {
         <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mt-6">{t.app.name}</h1>
         <p className="text-gray-500 dark:text-gray-400 mt-3 text-lg">{t.app.tagline}</p>
         <div className="flex gap-4 justify-center mt-8">
-          <Link href="/login" className="px-6 py-3 bg-emerald-600 text-white rounded-lg font-medium hover:bg-emerald-700 transition-colors">
+          <Link href="/login" className="px-6 py-3 bg-emerald-600 text-white rounded-lg font-medium hover:bg-emerald-700 transition-colors" data-testid="home-login">
             {t.home.login}
           </Link>
-          <Link href="/register" className="px-6 py-3 bg-white dark:bg-gray-800 text-emerald-600 border border-emerald-600 rounded-lg font-medium hover:bg-emerald-50 dark:hover:bg-emerald-950 transition-colors">
+          <Link href="/register" className="px-6 py-3 bg-white dark:bg-gray-800 text-emerald-600 border border-emerald-600 rounded-lg font-medium hover:bg-emerald-50 dark:hover:bg-emerald-950 transition-colors" data-testid="home-register">
             {t.home.register}
           </Link>
         </div>

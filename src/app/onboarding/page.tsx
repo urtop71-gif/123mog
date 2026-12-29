@@ -108,6 +108,7 @@ export default function OnboardingPage() {
           onClick={() => finish(true)}
           disabled={saving}
           className="w-full text-sm text-gray-500 hover:underline"
+          data-testid="onboarding-skip"
         >
           {t.onboarding.skip}
         </button>

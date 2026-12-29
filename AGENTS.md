@@ -29,3 +29,7 @@ npm test
 ```
 
 Unit coverage: validation, healthTags, mealItems, rateLimit, dates.
+
+## Verification
+
+Before opening any PR, run the `verify-123mog` skill (`.cursor/skills/verify-123mog/SKILL.md`) against the features the change affects. Launch the isolated local app, doctor it, drive those features in Playwright, and include the screenshot + ARIA snapshot evidence in the PR. Do not treat a code read as proof. Never point verification at the production Turso DB.

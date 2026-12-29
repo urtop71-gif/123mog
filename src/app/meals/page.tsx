@@ -371,17 +371,19 @@ function MealsPageInner() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4">{t.meals.title}</h1>
+      <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 mb-4" data-testid="meals-title">{t.meals.title}</h1>
 
       <div className="card p-4 mb-4">
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label htmlFor="meals-date" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
           {t.meals.date}
         </label>
         <input
+          id="meals-date"
           type="date"
           value={dateKey}
           onChange={(e) => setDateKey(e.target.value)}
           className="input-field"
+          data-testid="meals-date"
         />
       </div>
 
@@ -395,6 +397,7 @@ function MealsPageInner() {
               type="button"
               onClick={copyYesterday}
               className="text-xs font-medium text-emerald-600 hover:underline min-h-11"
+              data-testid="meals-copy-yesterday"
             >
               {t.meals.copyYesterday}
             </button>
@@ -402,6 +405,7 @@ function MealsPageInner() {
               type="button"
               onClick={() => copyMeals(addDaysToKey(dateKey, -1), true)}
               className="text-xs font-medium text-emerald-600 hover:underline min-h-11"
+              data-testid="meals-copy-day"
             >
               {t.meals.copyDay}
             </button>
@@ -411,7 +415,9 @@ function MealsPageInner() {
           {MEAL_TYPES.map((mt) => (
             <button
               key={mt}
+              type="button"
               onClick={() => setMealType(mt)}
+              data-testid={`meal-type-${mt}`}
               className={`py-2 px-2 rounded-lg text-sm font-medium transition-colors ${
                 mealType === mt
                   ? "bg-emerald-600 text-white"
@@ -447,6 +453,7 @@ function MealsPageInner() {
                     type="button"
                     onClick={() => quickAdd(food)}
                     className="min-h-11 px-3 py-2 rounded-full bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-100 text-sm text-left"
+                    data-testid="quick-favorite"
                   >
                     {foodLabel(food)}
                     <span className="block text-[10px] opacity-70">1 {defaultUnitName(food.servings)}</span>
@@ -465,6 +472,7 @@ function MealsPageInner() {
                     type="button"
                     onClick={() => quickAdd(food)}
                     className="min-h-11 px-3 py-2 rounded-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-100 text-sm text-left"
+                    data-testid="quick-recent"
                   >
                     {foodLabel(food)}
                     <span className="block text-[10px] opacity-70">1 {defaultUnitName(food.servings)}</span>
@@ -477,7 +485,7 @@ function MealsPageInner() {
       )}
 
       {mealSets.length > 0 && (
-        <div className="card p-4 mb-4 space-y-2">
+        <div className="card p-4 mb-4 space-y-2" data-testid="meal-sets">
           <h3 className="text-sm font-semibold">{t.meals.mealSets}</h3>
           {mealSets.map((set) => (
             <div key={set.id} className="flex items-center gap-2">
@@ -485,6 +493,8 @@ function MealsPageInner() {
                 type="button"
                 onClick={() => logSet(set.id)}
                 className="flex-1 min-h-11 text-left px-3 py-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40"
+                data-testid="meal-set-log"
+                data-set-name={set.name}
               >
                 <span className="font-medium text-sm">{set.name}</span>
                 <span className="block text-[11px] text-gray-500 truncate">
@@ -516,6 +526,7 @@ function MealsPageInner() {
           value={copyFrom}
           onChange={(e) => setCopyFrom(e.target.value)}
           className="input-field"
+          data-testid="meals-copy-from-date"
         />
         <div className="flex gap-2">
           <button
@@ -523,6 +534,7 @@ function MealsPageInner() {
             disabled={!copyFrom}
             onClick={() => copyFrom && copyMealIntoCart(copyFrom)}
             className="flex-1 min-h-11 text-sm rounded-lg border border-gray-300 dark:border-gray-600 disabled:opacity-40"
+            data-testid="meals-copy-from-meal"
           >
             {t.meals.copyFromMeal}
           </button>
@@ -531,6 +543,7 @@ function MealsPageInner() {
             disabled={!copyFrom}
             onClick={() => copyFrom && copyMeals(copyFrom, true)}
             className="flex-1 min-h-11 text-sm rounded-lg border border-gray-300 dark:border-gray-600 disabled:opacity-40"
+            data-testid="meals-copy-from-day"
           >
             {t.meals.copyFromDay}
           </button>
@@ -570,15 +583,17 @@ function MealsPageInner() {
       )}
 
       <div className="card p-5 mb-4">
-        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+        <label htmlFor="meals-search" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
           {t.meals.search}
         </label>
         <input
+          id="meals-search"
           type="text"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder={t.meals.searchPlaceholder}
           className="input-field mb-3"
+          data-testid="meals-search"
         />
 
         {searching && !selectedFood && (
@@ -586,7 +601,7 @@ function MealsPageInner() {
         )}
 
         {!searching && foods.length > 0 && !selectedFood && (
-          <ul className="max-h-56 overflow-y-auto border border-gray-200 dark:border-gray-700 rounded-lg divide-y dark:divide-gray-700">
+          <ul className="max-h-56 overflow-y-auto border border-gray-200 dark:border-gray-700 rounded-lg divide-y dark:divide-gray-700" data-testid="meals-search-results">
             {foods.map((food) => (
               <li
                 key={food.id}
@@ -596,6 +611,9 @@ function MealsPageInner() {
                   type="button"
                   onClick={() => selectFood(food)}
                   className="flex-1 text-left min-w-0"
+                  data-testid="food-result"
+                  data-food-name={food.name}
+                  data-food-name-en={food.nameEn ?? ""}
                 >
                   <span className="font-medium text-gray-800 dark:text-gray-200">
                     {foodLabel(food)}
@@ -651,7 +669,7 @@ function MealsPageInner() {
         )}
 
         {selectedFood && (
-          <div className="mt-3 p-4 bg-emerald-50 dark:bg-emerald-950/40 rounded-lg">
+          <div className="mt-3 p-4 bg-emerald-50 dark:bg-emerald-950/40 rounded-lg" data-testid="selected-food">
             <div className="flex justify-between mb-2">
               <div>
                 <span className="font-semibold text-gray-900 dark:text-gray-100">
@@ -726,11 +744,15 @@ function MealsPageInner() {
                 step={0.5}
                 className="input-field w-20"
                 placeholder="Qty"
+                aria-label={t.meals.quickQty}
+                data-testid="food-quantity"
               />
               <select
                 value={unitName}
                 onChange={(e) => setUnitName(e.target.value)}
                 className="input-field flex-1"
+                aria-label={t.meals.customFoodServingName}
+                data-testid="food-unit"
               >
                 {selectedFood.servings.map((s) => (
                   <option key={s.unitName} value={s.unitName}>
@@ -742,6 +764,7 @@ function MealsPageInner() {
                 onClick={addToCart}
                 disabled={quantity <= 0 || !unitName}
                 className="btn-primary px-4"
+                data-testid="food-add"
               >
                 {t.meals.add}
               </button>
@@ -754,7 +777,7 @@ function MealsPageInner() {
       </div>
 
       {(cart.length > 0 || editMealId) && (
-        <div className="card p-5 mb-4">
+        <div className="card p-5 mb-4" data-testid="meal-cart">
           <div className="flex justify-between items-center mb-3">
             <h3 className="font-semibold text-gray-900 dark:text-gray-100">{t.meals.cart}</h3>
             <span className="text-sm font-medium text-emerald-600">
@@ -810,6 +833,7 @@ function MealsPageInner() {
               onClick={submitMeal}
               disabled={submitting || cart.length === 0}
               className="flex-1 btn-primary"
+              data-testid="meal-submit"
             >
               {submitting ? t.meals.saving : editMealId ? t.meals.edit : t.meals.submit}
             </button>
@@ -903,7 +927,7 @@ function MealHistory({
   }
 
   return (
-    <div className="card p-5">
+    <div className="card p-5" data-testid="meal-history">
       <h3 className="font-semibold text-gray-900 dark:text-gray-100 mb-3">{t.meals.today}</h3>
       {meals.length === 0 ? (
         <p className="text-sm text-gray-400 dark:text-gray-500">{t.meals.empty}</p>
@@ -913,6 +937,8 @@ function MealHistory({
             <div
               key={meal.id}
               className="flex items-start justify-between p-3 bg-gray-50 dark:bg-gray-900 rounded-lg gap-2"
+              data-testid="meal-history-entry"
+              data-meal-type={meal.mealType}
             >
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2">
@@ -962,6 +988,7 @@ function MealHistory({
                     window.dispatchEvent(new Event("meal-sets-updated"));
                   }}
                   className="px-3 py-2 text-xs bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-100 rounded min-h-11"
+                  data-testid="meal-save-set"
                 >
                   {t.meals.saveSet}
                 </button>
